@@ -1,0 +1,99 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "System collaborator, manager, or administrator profile.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "name": { "type": "string" },
+        "role": { "type": "string", "enum": ["Administrador", "Gestor", "Designer"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "email", "name", "role", "createdAt"]
+    },
+    "Brand": {
+      "title": "Brand",
+      "description": "Client brand or account managed by the creative studio.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "segment": { "type": "string" },
+        "contactEmail": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "segment", "createdAt"]
+    },
+    "CreativeJob": {
+      "title": "CreativeJob",
+      "description": "Registered creative production job.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "date": { "type": "string" },
+        "colaboradorId": { "type": "string" },
+        "colaboradorName": { "type": "string" },
+        "brandId": { "type": "string" },
+        "brandName": { "type": "string" },
+        "projectName": { "type": "string" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "date", "colaboradorId", "brandId", "projectName", "status", "createdAt"]
+    },
+    "DesignerTask": {
+      "title": "DesignerTask",
+      "description": "Dispatched studio task assigned to a designer.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "designerId": { "type": "string" },
+        "status": { "type": "string" },
+        "deadline": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "description", "designerId", "status", "createdAt"]
+    },
+    "TaskPreset": {
+      "title": "TaskPreset",
+      "description": "Permanent quick-fill service catalog item managed by Administrators.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string", "maxLength": 240 },
+        "category": { "type": "string", "maxLength": 120 },
+        "source": { "type": "string", "enum": ["manual", "import", "default"] },
+        "fileName": { "type": "string", "maxLength": 240 },
+        "createdBy": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Application user profiles."
+    },
+    "/brands/{brandId}": {
+      "schema": { "$ref": "#/entities/Brand" },
+      "description": "Client brands."
+    },
+    "/jobs/{jobId}": {
+      "schema": { "$ref": "#/entities/CreativeJob" },
+      "description": "Creative production jobs."
+    },
+    "/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/DesignerTask" },
+      "description": "Studio tasks."
+    },
+    "/task_presets/{presetId}": {
+      "schema": { "$ref": "#/entities/TaskPreset" },
+      "description": "Permanent service list for Preenchimento Rápido."
+    }
+  }
+}

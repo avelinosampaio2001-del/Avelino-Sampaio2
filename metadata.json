@@ -1,0 +1,6 @@
+{
+  "name": "AVEX Creative Manager",
+  "description": "Plataforma avançada de gestão de projetos, controlo de produtividade e análise inteligente para equipas criativas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
